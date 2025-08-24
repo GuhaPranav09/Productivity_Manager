@@ -60,6 +60,8 @@ class MySQLLogger:
             print(f"MySQL config file not found: {self.config_file}")
             print("Creating template config file...")
             self.create_template_config()
+            print("Please update the config file with your MySQL credentials.")
+
         except pymysql.MySQLError as e:
             print(f"MySQL connection error: {e}")
             self.connection = None

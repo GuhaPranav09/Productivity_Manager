@@ -7,6 +7,7 @@ This script will download the required models if they don't exist.
 import os
 import sys
 import urllib.request
+import json
 from ultralytics import YOLO
 
 def download_models():
@@ -59,7 +60,8 @@ def install_requirements():
         "ultralytics>=8.0.0", 
         "torch>=2.0.0",
         "mediapipe>=0.10.0",
-        "numpy>=1.24.0"
+        "numpy>=1.24.0",
+        "pymysql>=1.1.0"
     ]
     
     print("Installing required packages...")
@@ -69,6 +71,27 @@ def install_requirements():
         except subprocess.CalledProcessError as e:
             print(f"Error installing {req}: {e}")
 
+def create_config_templates():
+    """Create config template files if missing"""
+    config_dir = "config"
+    os.makedirs(config_dir, exist_ok=True)
+
+    mysql_config_path = os.path.join(config_dir, "mysql_config.json")
+    if not os.path.exists(mysql_config_path):
+        template = {
+            "host": "localhost",
+            "user": "your_username",
+            "password": "your_password",
+            "database": "occupancy_tracking",
+            "port": 3306
+        }
+        with open(mysql_config_path, "w") as f:
+            json.dump(template, f, indent=4)
+        print(f"MySQL config template created at: {mysql_config_path}")
+        print("⚠️ Please update it with your MySQL credentials before running main.py.")
+    else:
+        print(f"MySQL config already exists: {mysql_config_path}")
+
 def main():
     """Main setup function"""
     print("=" * 60)
@@ -77,13 +100,15 @@ def main():
     
     # Install requirements
     install_requirements()
-    
     print("\n" + "=" * 60)
     
     # Download models
     download_models()
-    
     print("\n" + "=" * 60)
+
+    create_config_templates()
+    print("\n" + "=" * 60)
+
     print("Setup complete! You can now run: python main.py")
     print("=" * 60)
 
