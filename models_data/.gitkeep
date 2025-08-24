@@ -1,0 +1,4 @@
+# This file keeps the models_data directory in version control
+# Model files will be downloaded here automatically if not present:
+# - yolo11n.pt (YOLO model)
+# - pose_landmarker_full.task (MediaPipe pose model)

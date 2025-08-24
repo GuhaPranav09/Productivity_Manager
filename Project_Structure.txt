@@ -1,0 +1,29 @@
+pose_detection_system/
+├── main.py
+├── setup.py
+├── config/
+│   ├── __init__.py
+│   └── settings.py
+├── models/
+│   ├── __init__.py
+│   ├── yolo_detector.py
+│   └── pose_detector.py
+├── models_data/              
+│   ├── .gitkeep             
+│   ├── yolo11n.pt           
+│   └── pose_landmarker_full.task  
+├── logs/                     
+│   └── pose_data_YYYYMMDD_HHMMSS.log
+├── processors/
+│   ├── __init__.py
+│   ├── roi_processor.py
+│   └── time_tracker.py
+├── utils/
+│   ├── __init__.py
+│   ├── geometry.py
+│   ├── visualization.py
+│   └── pose_analysis.py
+├── core/
+│   ├── __init__.py
+│   └── video_processor.py
+└── requirements.txt
