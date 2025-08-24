@@ -1,0 +1,44 @@
+# Pose Detection System - Project Specific .gitignore
+
+# ===========================================
+# Python
+# ===========================================
+__pycache__/
+
+
+# Virtual environments
+venv/
+env/
+.venv
+.env
+
+# ===========================================
+# Project Specific Files
+# ===========================================
+
+# Model files (large files - downloaded automatically)
+models_data/*.pt
+models_data/*.task
+models_data/*.onnx
+models_data/*.weights
+
+# Keep the .gitkeep file
+!models_data/.gitkeep
+
+# Log files and directories
+#logs/
+#*.log
+
+# Video files and data directories
+#data/
+
+
+# Video formats
+#*.mp4
+*.avi
+*.mov
+*.mkv
+*.wmv
+
+# Database configuration (contains sensitive credentials)
+config/mysql_config.json

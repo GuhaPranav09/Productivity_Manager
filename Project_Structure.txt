@@ -1,29 +1,24 @@
 pose_detection_system/
-├── main.py
-├── setup.py
+├── main.py                 # Entry point
+├── setup.py               # Automatic model downloader
 ├── config/
-│   ├── __init__.py
-│   └── settings.py
+│   ├── settings.py        # Configuration parameters
+│   └── mysql_config.json  # Database credentials
 ├── models/
-│   ├── __init__.py
-│   ├── yolo_detector.py
-│   └── pose_detector.py
-├── models_data/              
-│   ├── .gitkeep             
-│   ├── yolo11n.pt           
-│   └── pose_landmarker_full.task  
-├── logs/                     
-│   └── pose_data_YYYYMMDD_HHMMSS.log
+│   ├── yolo_detector.py   # YOLOv11 person detection
+│   └── pose_detector.py   # MediaPipe pose estimation
+├── models_data/           # Auto-downloaded models
+│   ├── yolo11n.pt         # YOLO model
+│   └── pose_landmarker_full.task  # MediaPipe model
 ├── processors/
-│   ├── __init__.py
-│   ├── roi_processor.py
-│   └── time_tracker.py
+│   ├── roi_processor.py   # ROI filtering logic
+│   └── time_tracker.py    # Occupation time tracking
 ├── utils/
-│   ├── __init__.py
-│   ├── geometry.py
-│   ├── visualization.py
-│   └── pose_analysis.py
+│   ├── geometry.py        # Geometric calculations
+│   ├── visualization.py   # Drawing and annotations
+│   ├── pose_analysis.py   # Pose analysis algorithms
+│   ├── occupancy_logger.py # File logging for occupancy
+│   └── mysql_logger.py    # MySQL database integration
 ├── core/
-│   ├── __init__.py
-│   └── video_processor.py
-└── requirements.txt
+│   └── video_processor.py # Main processing orchestrator
+└── logs/                  # Auto-generated log files

@@ -171,8 +171,8 @@ class Visualizer:
             
             color = roi["color"]
             
-            status = "WORKING" if time_tracker.roi_occupation_status.get(roi_name, False) else "NOPE"
-            status_color = (0, 255, 0) if status == "WORKING" else (128, 128, 128)
+            status = "OCCUPIED" if time_tracker.roi_occupation_status.get(roi_name, False) else "EMPTY"
+            status_color = (0, 255, 0) if status == "OCCUPIED" else (128, 128, 128)
             
             y_pos = start_y + (i + 1) * line_height + 5
             

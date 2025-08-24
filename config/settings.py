@@ -50,3 +50,7 @@ DEFAULT_ROIS = [
 LAPTOP_POSE_ANGLE_RANGE = (70, 160)  # Min and max angles for laptop work pose
 POSE_BUFFER_SIZE = 10
 POSE_CONFIDENCE_THRESHOLD = 6  # Number of positive poses in buffer to confirm working
+
+# Functionality modes
+FUNCTIONALITY_DETECTION_ONLY = 0  # Only person detection and time tracking
+FUNCTIONALITY_FULL_POSE = 1       # Full pose detection and analysis
